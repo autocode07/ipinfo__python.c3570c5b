@@ -55,7 +55,7 @@ class Handler:
         if ip_address not in self.cache:
             url = self.API_URL
             if ip_address:
-                url += "/" + ip_address
+                url += ip_address + "/"
 
             response = requests.get(
                 url, headers=self._get_headers(), **self.request_options
