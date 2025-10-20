@@ -30,8 +30,6 @@ class Handler:
         self.access_token = access_token
         self.countries = self._read_country_names(kwargs.get("countries_file"))
         self.request_options = kwargs.get("request_options", {})
-        if "timeout" not in self.request_options:
-            self.request_options["timeout"] = self.REQUEST_TIMEOUT_DEFAULT
 
         if "cache" in kwargs:
             self.cache = kwargs["cache"]
