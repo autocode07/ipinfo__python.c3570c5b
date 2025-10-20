@@ -44,10 +44,6 @@ class Handler:
     def getDetails(self, ip_address=None):
         """Get details for specified IP address as a Details object."""
         raw_details = self._requestDetails(ip_address)
-        raw_details["country_name"] = self.countries.get(raw_details.get("country"))
-        raw_details["latitude"], raw_details["longitude"] = self._read_coords(
-            raw_details.get("loc")
-        )
         return Details(raw_details)
 
     def _requestDetails(self, ip_address=None):
