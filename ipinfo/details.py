@@ -12,10 +12,6 @@ class Details:
 
     def __getattr__(self, attr):
         """Return attribute if it exists in details array, else return error."""
-        if attr in self.details:
-            return self.details[attr]
-        else:
-            raise AttributeError("{} is not a valid attribute of Details".format(attr))
 
     @property
     def all(self):
