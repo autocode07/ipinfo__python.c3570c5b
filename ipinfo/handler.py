@@ -25,6 +25,30 @@ class Handler:
     COUNTRY_FILE_DEFAULT = "countries.json"
     REQUEST_TIMEOUT_DEFAULT = 2
 
+    def _read_coords(self, location):
+        lat, lon = None, None
+        coords = tuple(location.split(",")) if location else ""
+        if len(coords) == 2 and coords[0] and coords[1]:
+            lat, lon = coords[0], coords[1]
+        return lat, lon
+
+    def _requestDetails(self, ip_address=None):
+        """Get IP address data by sending request to IPinfo API."""
+        if ip_address not in self.cache:
+            url = self.API_URL
+            if ip_address:
+                url += "/" + ip_address
+
+            response = requests.get(
+                url, headers=self._get_headers(), **self.request_options
+            )
+            if response.status_code == 429:
+                raise RequestQuotaExceededError()
+            response.raise_for_status()
+            self.cache[ip_address] = response.json()
+
+        return self.cache[ip_address]
+
     def __init__(self, access_token=None, **kwargs):
         """Initialize the Handler object with country name list and the cache initialized."""
         self.access_token = access_token
@@ -50,23 +74,6 @@ class Handler:
         )
         return Details(raw_details)
 
-    def _requestDetails(self, ip_address=None):
-        """Get IP address data by sending request to IPinfo API."""
-        if ip_address not in self.cache:
-            url = self.API_URL
-            if ip_address:
-                url += "/" + ip_address
-
-            response = requests.get(
-                url, headers=self._get_headers(), **self.request_options
-            )
-            if response.status_code == 429:
-                raise RequestQuotaExceededError()
-            response.raise_for_status()
-            self.cache[ip_address] = response.json()
-
-        return self.cache[ip_address]
-
     def _get_headers(self):
         """Built headers for request to IPinfo API."""
         headers = {
@@ -80,13 +87,6 @@ class Handler:
             headers["authorization"] = "Bearer {}".format(self.access_token)
 
         return headers
-
-    def _read_coords(self, location):
-        lat, lon = None, None
-        coords = tuple(location.split(",")) if location else ""
-        if len(coords) == 2 and coords[0] and coords[1]:
-            lat, lon = coords[0], coords[1]
-        return lat, lon
 
     def _read_country_names(self, countries_file=None):
         """Read list of countries from specified country file or default file."""
