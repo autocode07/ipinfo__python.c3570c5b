@@ -52,20 +52,20 @@ class Handler:
 
     def _requestDetails(self, ip_address=None):
         """Get IP address data by sending request to IPinfo API."""
-        if ip_address not in self.cache:
-            url = self.API_URL
-            if ip_address:
-                url += "/" + ip_address
-
-            response = requests.get(
-                url, headers=self._get_headers(), **self.request_options
-            )
-            if response.status_code == 429:
-                raise RequestQuotaExceededError()
-            response.raise_for_status()
-            self.cache[ip_address] = response.json()
-
-        return self.cache[ip_address]
+        url = self.API_URL
+        if ip_address:
+            url += "/" + ip_address
+    
+        headers = self._get_headers()
+    
+        response = requests.get(url, headers=headers, timeout=self.REQUEST_TIMEOUT_DEFAULT)
+    
+        if response.status_code == 429:
+            raise RequestQuotaExceededError()
+    
+        response.raise_for_status()
+    
+        return response.json()
 
     def _get_headers(self):
         """Built headers for request to IPinfo API."""
