@@ -17,7 +17,8 @@ class DefaultCache(CacheInterface):
         return self.cache.__contains__(key)
 
     def __setitem__(self, key, value):
-        return self.cache.__setitem__(key, value)
+        """TODO: Implement this function"""
+        pass
 
     def __getitem__(self, key):
         return self.cache.__getitem__(key)
