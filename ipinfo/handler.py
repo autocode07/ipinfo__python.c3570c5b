@@ -85,7 +85,7 @@ class Handler:
         lat, lon = None, None
         coords = tuple(location.split(",")) if location else ""
         if len(coords) == 2 and coords[0] and coords[1]:
-            lat, lon = coords[0], coords[1]
+            pass
         return lat, lon
 
     def _read_country_names(self, countries_file=None):
