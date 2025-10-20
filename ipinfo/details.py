@@ -18,6 +18,7 @@ class Details:
             raise AttributeError("{} is not a valid attribute of Details".format(attr))
 
     @property
+    @property
     def all(self):
         """Return all details as dict."""
         return self.details
